@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>老王手工水饺 | 只有好料，没有添加</title>
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary-color: #D32F2F; /* 饺子常用的暖红色 */
+            --secondary-color: #FBC02D; /* 金黄色 */
+            --text-color: #333;
+            --bg-color: #f9f9f9;
+        }
+        
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        header {
+            background-color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 头图区域 (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=1920&auto=format&fit=crop'); 
+            /* 注意：您可以替换上面的图片链接为您自己的饺子图 */
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #b71c1c;
+        }
+
+        /* 菜单展示区域 */
+        .menu-section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            background-color: #eee;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .menu-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .menu-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* 关于我们 */
+        .about {
+            background-color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            flex-basis: 300px;
+            padding: 20px;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .contact-info {
+            margin-top: 10px;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            header { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🥟 妈妈味手工水饺</div>
+        <nav>
+            <a href="#menu">我们的水饺</a>
+            <a href="#about">关于我们</a>
+            <a href="#contact">联系预定</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>每一口都是家的味道</h1>
+        <p>严选新鲜前腿肉，搭配清晨采摘蔬菜，纯手工包制。皮薄馅大，汤汁浓郁。</p>
+        <a href="#menu" class="btn">查看今日菜单</a>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">—— 招牌水饺 ——</h2>
+        <div class="menu-grid">
+            
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1623246123369-0e3a4f8df4c9?q=80&w=800&auto=format&fit=crop" alt="白菜猪肉饺" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-title">招牌白菜猪肉饺</div>
+                    <div class="menu-desc">经典口味，鲜甜大白菜搭配秘制肉馅，老少皆宜。</div>
+                    <div class="menu-price">RM 20.00 / 20粒</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://plus.unsplash.com/premium_photo-1676057100054-01b3b17310e0?q=80&w=800&auto=format&fit=crop" alt="韭菜鸡蛋饺" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-title">鲜香韭菜猪肉饺</div>
+                    <div class="menu-desc">选用嫩叶韭菜，香气浓郁，咬一口满嘴留香。</div>
+                    <div class="menu-price">RM 22.00 / 20粒</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1604663438984-1d845795d8c0?q=80&w=800&auto=format&fit=crop" alt="虾仁三鲜饺" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-title">至尊虾仁三鲜饺</div>
+                    <div class="menu-desc">每颗饺子都有一整只鲜虾，搭配木耳鸡蛋，口感丰富。</div>
+                    <div class="menu-price">RM 28.00 / 20粒</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="section-title">为什么选择我们？</h2>
+        <div class="features">
+            <div class="feature-item">
+                <h3>🖐️ 纯手工包制</h3>
+                <p>拒绝机器生产，每一颗饺子都包含手作的温度。</p>
+            </div>
+            <div class="feature-item">
+                <h3>🥬 当日新鲜食材</h3>
+                <p>清晨采购，现拌现包，绝不过夜，保证新鲜。</p>
+            </div>
+            <div class="feature-item">
+                <h3>🥩 拒绝冷冻肉</h3>
+                <p>只使用新鲜前腿夹心肉，口感Q弹有嚼劲。</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>想吃了吗？立即预定</h2>
+        <p>目前仅支持 WhatsApp / 微信 下单，居銮区(Kluang)满 RM50 包送货</p>
+        
+        <div class="contact-info">
+            <p>📞 电话 / WhatsApp: <strong>012-345 6789</strong></p>
+            <p>💬 微信: <strong>Dumpling_Shop</strong></p>
+            <p>📍 地址: Kluang, Johor</p>
+        </div>
+        <br>
+        <small>&copy; 2025 妈妈味手工水饺 版权所有</small>
+    </footer>
+
+</body>
+</html>
